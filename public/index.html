@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSV AI Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+</head>
+<body>
+
+<header>
+  <div class="hdr">
+    <div class="logo">
+      <span class="logo-icon">▦</span>
+      <div>
+        <div class="logo-name">CSV AI Agent</div>
+        <div class="logo-sub">data analysis · powered by Claude</div>
+      </div>
+    </div>
+    <a href="https://github.com/szmsk/csv-ai-agent" target="_blank" class="gh-btn">github ↗</a>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- ── LEFT SIDEBAR ── -->
+  <aside class="sidebar">
+
+    <div class="section-card">
+      <div class="sec-label">API KEY</div>
+      <div class="key-row">
+        <input type="password" id="apiKey" placeholder="sk-ant-..." autocomplete="off">
+        <button class="eye-btn" onclick="toggleKey()">👁</button>
+      </div>
+      <div class="key-hint"><a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a> · first $5 free</div>
+    </div>
+
+    <div class="section-card">
+      <div class="sec-label">DATASET</div>
+      <div class="drop-zone" id="dropZone"
+        ondragover="dragOver(event)" ondragleave="dragLeave(event)" ondrop="drop(event)"
+        onclick="document.getElementById('csvFile').click()">
+        <div class="drop-icon">⬆</div>
+        <div class="drop-main">Drop CSV here</div>
+        <div class="drop-sub">or click to browse</div>
+        <input type="file" id="csvFile" accept=".csv" style="display:none" onchange="uploadFile(event)">
+      </div>
+
+      <div id="datasetInfo" style="display:none">
+        <div class="ds-card">
+          <div class="ds-name" id="dsName">—</div>
+          <div class="ds-meta" id="dsMeta">—</div>
+          <button class="remove-btn" onclick="removeDataset()">✕</button>
+        </div>
+        <div class="sec-label" style="margin-top:12px">COLUMNS</div>
+        <div class="col-list" id="colList"></div>
+      </div>
+    </div>
+
+    <div class="section-card" id="examplesCard" style="display:none">
+      <div class="sec-label">EXAMPLE QUESTIONS</div>
+      <div id="examplesList"></div>
+    </div>
+
+    <div class="section-card">
+      <div class="sec-label">ABOUT</div>
+      <div class="about-text">
+        Upload any CSV file and ask questions in plain English. The agent writes and executes Python (pandas + matplotlib) code to answer — showing tables and charts.
+      </div>
+      <div class="stack-tags">
+        <span class="stag">Python</span>
+        <span class="stag">pandas</span>
+        <span class="stag">matplotlib</span>
+        <span class="stag">Flask</span>
+        <span class="stag">Claude API</span>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- ── MAIN CHAT ── -->
+  <main class="chat-area">
+
+    <div class="messages" id="messages">
+      <div class="welcome">
+        <div class="welcome-glyph">▦</div>
+        <h1>CSV AI Agent</h1>
+        <p>Upload a CSV dataset and ask any question — the agent writes Python code, executes it, and shows you tables and charts.</p>
+        <div class="welcome-examples">
+          <div class="we-item">📊 "Show a bar chart of sales by region"</div>
+          <div class="we-item">📈 "What is the trend of revenue over time?"</div>
+          <div class="we-item">🔍 "Which 5 products have the highest return rate?"</div>
+          <div class="we-item">📉 "Show the distribution of customer ages"</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="input-area">
+      <div class="input-wrap">
+        <textarea id="questionInput"
+          placeholder="Ask anything about your data… (Enter to send)"
+          rows="1"
+          onkeydown="handleKey(event)"
+          oninput="autoResize(this)"
+          disabled></textarea>
+        <button class="send-btn" id="sendBtn" onclick="ask()" disabled>↑</button>
+      </div>
+      <div class="input-hint" id="inputHint">Upload a CSV to start analysing</div>
+    </div>
+
+  </main>
+
+</div>
+
+<footer>
+  Built by <strong>Szymon Kloskowski</strong> ·
+  <a href="https://github.com/szmsk" target="_blank">github.com/szmsk</a> ·
+  Agentic AI · Python · LLM API integration
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
